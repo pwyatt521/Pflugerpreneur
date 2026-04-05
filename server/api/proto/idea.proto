@@ -1,0 +1,56 @@
+syntax = "proto3";
+
+package api;
+
+option go_package = "pflugerpreneur/api/proto";
+
+message Idea {
+  string id = 1;
+  string user_id = 2;
+  string title = 3;
+  string description = 4;
+  int32 votes = 5;
+  int64 created_at = 6;
+}
+
+message CreateIdeaRequest {
+  string user_id = 1;
+  string title = 2;
+  string description = 3;
+}
+
+message CreateIdeaResponse {
+  Idea idea = 1;
+}
+
+message GetIdeaRequest {
+  string id = 1;
+}
+
+message ListIdeasRequest {
+  int32 limit = 1;
+  int32 offset = 2;
+}
+
+message ListIdeasResponse {
+  repeated Idea ideas = 1;
+  int32 total = 2;
+}
+
+message VoteRequest {
+  string idea_id = 1;
+  string user_id = 2;
+  int32 direction = 3;
+}
+
+message VoteResponse {
+  int32 votes = 1;
+}
+
+message ReportRequest {
+  string idea_id = 1;
+  string user_id = 2;
+  string reason = 3;
+}
+
+message ReportResponse {}
